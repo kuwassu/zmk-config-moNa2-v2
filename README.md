@@ -1,3 +1,17 @@
+# moNa2 COROPIT / torabo-layout
+
+製作者のv2（b62082a）に torabo-tsuki d73b533 のWindows／Mac配列を移植。以下の上流資料の配列図・レイヤー番号は標準版用です。
+
+- 左は mona2_left.uf2、右は mona2_right_COROPIT.uf2。PMW3610、600 CPI、X／Y反転を設定済み。
+- Q＋W → Windows、Q＋W＋E → Mac。右下のEndはそのまま、HomeはHの左へ。MacでのHome／End相当はCmd＋←／→。
+- 左エンコーダー → スクロール。Space長押し → 数字層、S＋D／D＋F → 前後のタブ。左親指Shift＋右ボール → タブ移動。
+- Space右隣を長押し → 右ボールで配置、DでFinder。MacではMac Trioを使用。短押しはF13、右親指Bspc＋SpaceはF14。
+- Enter保持 → スクロール。H／J／Kで自由／縦／横。左パッドは非搭載。
+- 右側USB → J＋K＋L＋Enter → 左親指Shift位置で解除 → [DYA Studio](https://studio.dya.cormoran.works/)。35コンボ・8マクロ・BT接続先7枠。Studio保存済みの配列は初期値より優先される場合があります。
+- Dockerで再生成するにはリポジトリ直下で `bash scripts/docker.sh`。完成品は firmware/ に出力。初回書き込み後、Mac／Windows切替、右ボールの上下左右、エンコーダー、Studioの読み書きを確認してください。
+
+## 上流の資料
+
 # moNa2 v2 (DYA Studio 対応版)
 
 このリポジトリは [moNa2 v2](https://github.com/sayu-hub/zmk-config-moNa2) 用 ZMK Config を、[cormoran](https://github.com/cormoran) さんが公開している **[DYA Studio](https://studio.dya.cormoran.works/)** に対応させたものです。

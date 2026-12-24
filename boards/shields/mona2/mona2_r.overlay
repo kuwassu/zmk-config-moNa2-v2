@@ -61,56 +61,72 @@
         cpi = <600>;
         //swap-xy;
         invert-x;       //COROPIT版ではコメントアウトを外す
-        //invert-y;     //この個体ではY軸は反転不要だったためコメントアウト
+        invert-y;       // COROPIT
         evt-type = <INPUT_EV_REL>;
         x-input-code = <INPUT_REL_X>;
         y-input-code = <INPUT_REL_Y>;
 #endif
     };
 };
+/ {
+    scroll_axis_filter: scroll_axis_filter {
+        compatible = "torabo,input-processor-scroll-axis";
+        #input-processor-cells = <0>;
+    };
+};
 
-/* ─────────────────────────────────────────────────────────────
-   scroll_runtime_input_processor をスクロール変換器として上書き
-
-   デフォルトでは x-codes=HWHEEL / y-codes=WHEEL で
-   「すでにスクロールイベントになっているもの」しか処理しない設定。
-   トラックボールの生イベント(REL_X/Y) を受け取って
-   xy-to-scroll-enabled でスクロールに変換する形に切替える。
-
-   ・active-layers : デフォルトのスクロールレイヤー bitmask
-                     bit6=scroll_win, bit7=scroll_mac → 0x000000C0
-                     DYA Studio から変更可能(再ビルド不要)
-   ・xy-to-scroll-enabled : REL_X→HWHEEL, REL_Y→WHEEL に変換
-                            こちらも Studio から ON/OFF 可能
-   ────────────────────────────────────────────────────── */
+// Runtime tuning is relative to the existing per-OS scroll speeds.
 &scroll_runtime_input_processor {
-    x-codes = <INPUT_REL_X>;
-    y-codes = <INPUT_REL_Y>;
-    xy-to-scroll-enabled;
-    active-layers = <0x000000C0>;  /* layer6 + layer7 */
     scale-multiplier = <1>;
-    scale-divisor = <4>;            /* スクロール速度。大きいほど遅い。Studioで調整可 */
-    /* 軸ロック(縦のみ等)が欲しければ AXIS_SNAP_MODE_Y を初期値に */
-    /* #include <dt-bindings/zmk/runtime_input_processor.h> 必要 */
-    /* axis-snap-mode = <2>; */
-    /* axis-snap-threshold = <100>; */
+    scale-divisor = <1>;
 };
 
-/* マウス用は全レイヤーで有効 (active-layers = 0 がデフォルト) */
-&mouse_runtime_input_processor {
-    /* 例: マウス感度初期値を Studio から調整したいだけならここで触らなくてOK */
-};
-
-/* ─────────────────────────────────────────────────────────────
-   入力リスナー
-   メインチェーンに mouse → scroll の順で2段。
-   ・mouse は全レイヤーで走る(scale/invert を適用)
-   ・scroll は active-layers のレイヤーでのみ走る
-     → 該当レイヤー以外では素通しでマウスとして動作
-   scroller {} 子ノードは使わない(レイヤー固定になるため)
-   ────────────────────────────────────────────────────── */
 &trackball_central_listener {
-    status = "okay";
     device = <&trackball_central>;
-    input-processors = <&mouse_runtime_input_processor &scroll_runtime_input_processor>;
+    status = "okay";
+    // Keep typing on the base layer while moving the ball; use click combos.
+    input-processors =
+        <&mouse_runtime_input_processor>;
+
+    win-gesture-mouse {
+        layers = <8>;
+        input-processors =
+            <&zip_win_mouse_gesture>,
+            <&zip_xy_scaler 0 1>;
+    };
+
+    mac-gesture-mouse {
+        layers = <9>;
+        input-processors =
+            <&zip_mac_mouse_gesture>,
+            <&zip_xy_scaler 0 1>;
+    };
+
+    win-scroller {
+        layers = <10>;
+        input-processors =
+            <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,
+            <&zip_xy_to_scroll_mapper>,
+            <&zip_scroll_scaler 1 2>,
+            <&scroll_runtime_input_processor>,
+            <&scroll_axis_filter>;
+    };
+
+    mac-scroller {
+        layers = <11>;
+        input-processors =
+            <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,
+            <&zip_xy_to_scroll_mapper>,
+            <&zip_scroll_scaler 1 12>,
+            <&scroll_runtime_input_processor>,
+            <&scroll_axis_filter>;
+    };
+
+    tab-gesture-mouse {
+        // Listed after L8-L11: window gestures and scrolling take precedence.
+        layers = <3>;
+        input-processors =
+            <&zip_mouse_gesture>,
+            <&zip_xy_scaler 0 1>;
+    };
 };
