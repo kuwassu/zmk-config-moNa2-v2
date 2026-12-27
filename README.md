@@ -2,7 +2,7 @@
 
 [操作ガイド](docs/index.html) · [全12層の配列図](keymap-drawer/mona2.svg) · [キーマップ](config/mona2.keymap)
 
-moNa2 v2 の COROPIT 版に torabo-tsuki の Windows／Mac 配列を移植しました。操作ガイドは `docs/index.html` をダウンロードしてブラウザで開くと、レイヤー切替と37コンボの検索が使えます。
+moNa2 v2 の COROPIT 版に torabo-tsuki の Windows／Mac 配列を移植しました。操作ガイドは `docs/index.html` をダウンロードしてブラウザで開くと、レイヤー切替と35コンボの検索が使えます。
 
 | 操作 | 結果 |
 | --- | --- |
@@ -14,8 +14,10 @@ moNa2 v2 の COROPIT 版に torabo-tsuki の Windows／Mac 配列を移植しま
 | Space 右隣を長押し | Fn。右ボールでウィンドウ配置、D で Explorer／Finder |
 | 左親指 Shift ＋右ボール ← → | 前後のタブ |
 | Enter 長押し＋右ボール | スクロール。H／J／K で自由／縦／横 |
-| J＋K ／ K＋L ／ J＋K＋L | 左／右／中クリック（基本配列・数字層） |
+| J＋K ／ K＋L ／ J＋K＋L | 左／右／中クリック（基本・数字・記号層） |
 | J＋K＋L＋Enter | 接続管理。Esc または Enter で戻る |
+
+記号層（Bspc長押し）では、左親指Shift＋カンマで＋、Shift＋ピリオドで＊。M＋カンマ、カンマ＋ピリオドは角括弧（日本語入力時は「 」）です。
 
 Mac の F13（Space 右隣）、F14（Bspc＋Space）、Finder とウィンドウ配置は Mac Trio 側の設定に依存します。左エンコーダーはスクロール用です。
 
