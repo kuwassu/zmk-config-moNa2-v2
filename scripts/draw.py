@@ -70,7 +70,7 @@ for num, body in re.findall(r'L(\d+)_\w+\s*\{\s*bindings\s*=\s*<([^>]+)>',src):
     label(25,40,f'L{num}   /   {names[i]}',24,color,'start')
     label(1054,39,tips[i],19,'#34475a','end')
     for j,(k,pos) in enumerate(zip(layer,coords)):
-        x,y = 21+80*pos['x'], 60+64*(pos['y']-1)
+        x,y = 21+80*pos['x'], 60+76*(pos['y']-1)
         hold = isinstance(k,dict)
         tap = k['t'] if hold else k
         bg,fg = ('#e2eaf1','#667787') if tap in ['▽','—'] else (color,'white') if hold or (i==2 and j==36) else ('white','#162b43')
@@ -79,27 +79,71 @@ for num, body in re.findall(r'L(\d+)_\w+\s*\{\s*bindings\s*=\s*<([^>]+)>',src):
         if hold:
             label(x+37,y+45,k['h'],14,fg)
         card.append('</g>')
-    label(858,290,'●   TRACKBALL',16,color)
-    label(24,331,'上段  タップ     /     下段  長押し      ·      ▽  下の層を使用      ·      —  無効      ·      S  Shift      ·      RC  右Ctrl',14,'#42566c','start')
+    label(858,326,'●   TRACKBALL',16,color)
+    label(24,383,'上段  タップ     /     下段  長押し      ·      ▽  下の層を使用      ·      —  無効      ·      S  Shift      ·      RC  右Ctrl      ·      オレンジ  同時押し',14,'#42566c','start')
     cards.append(''.join(card))
 assert len(cards)==12
 svg = '<svg xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-weight="600" viewBox="0 0 1080 '
 out = root/'keymap-drawer'
-(out/'mona2.svg').write_text(svg+'4320">'+ '\n'.join(f'<g transform="translate(0 {360*i})">{card}</g>' for i,card in enumerate(cards))+'</svg>\n')
-(out/'mona2.yaml').write_text(json.dumps(dict(layout=dict(zmk_keyboard='mona2'),layers=layers),ensure_ascii=False,indent=2)+'\n')
 physical = [k['t'] if isinstance(k,dict) else k for k in next(iter(layers.values()))]
 physical[32]='／'
 physical[33:36]=['左下1','左下2','左下3']
 rows = []
+combos = []
 for body in re.findall(r'\w+\s*\{([^{}]*key-positions[^{}]*)\}',src):
     def prop(k):
         return re.search(k+r'\s*=\s*<([^>]+)>',body)[1]
     ids = list(map(int,prop('layers').split()))
     combo = ' + '.join(physical[int(n)] for n in prop('key-positions').split())
     result = decode(prop('bindings')[1:],ids[0])
+    result = {'配列 L0':'Win','配列 L1':'Mac'}.get(result,result)
+    combos.append(dict(p=list(map(int,prop('key-positions').split())),k=result,l=[list(layers)[n] for n in ids]))
     rows.append('<tr><td>'+' / '.join('L'+str(n) for n in ids)+'</td><td>'+escape(combo)+'</td><td>'+escape(result)+'</td></tr>')
 assert len(rows)==35
+# Keep the small two-key badges on the actual key boundary. Longer chords
+# share keys with those badges, so spell out their physical keys underneath.
+def render(i, card):
+    extra = []
+    for n,c in enumerate(combos):
+        if list(layers)[i] not in c['l']:
+            continue
+        pos, result = c['p'], c['k']
+        chord = ' + '.join(physical[j] for j in pos)
+        title = escape(chord+' → '+result)
+        group = f'<g class="combo combopos-{n}"><title>{title}</title>'
+        a,b = [coords[j] for j in pos[:2]]
+        if len(pos)==2 and a['y']==b['y'] and abs(a['x']-b['x'])==1:
+            x = 58+40*(a['x']+b['x'])
+            y = 60+76*(a['y']-1)+57
+            text = {'左クリック':'左Click','右クリック':'右Click',
+                    'Ctrl+S+Tab':'前タブ','RC+S+Tab':'前タブ',
+                    'Ctrl+Tab':'次タブ','RC+Tab':'次タブ'}.get(result,result)
+            w = 30 if len(text)==1 else 60
+            card += (group+f'<rect x="{x-w//2}" y="{y-12}" width="{w}" height="24" rx="8" fill="#a63b17"/>'
+                     f'<text x="{x}" y="{y+5}" font-size="15" text-anchor="middle" fill="white">{escape(text)}</text></g>')
+        else:
+            extra.append((group,chord,result))
+    height = 399+40*((len(extra)+2)//3)
+    card = card.replace('y="383"',f'y="{height-13}"')
+    card = card.replace('height="346"',f'height="{height}"',1)
+    for j,(group,chord,result) in enumerate(extra):
+        x,y = 21+348*(j%3), 362+40*(j//3)
+        card += (group+f'<rect x="{x}" y="{y}" width="339" height="34" rx="9" fill="#ffebdf"/>'
+                 f'<text x="{x+11}" y="{y+23}" font-size="16" fill="#843217">{escape(chord)}</text>'
+                 f'<text x="{x+327}" y="{y+23}" text-anchor="end" font-size="16" fill="#622407">→ {escape(result)}</text></g>')
+    return height,card
+
+panels = [render(i,c) for i,c in enumerate(cards)]
+offset = 0
+groups = []
+for height,card in panels:
+    groups.append(f'<g transform="translate(0 {offset})">{card}</g>')
+    offset += height+14
+diagram = svg+str(offset)+'">'+ '\n'.join(groups)+'</svg>\n'
+
+(out/'mona2.svg').write_text(diagram)
+(out/'mona2.yaml').write_text(json.dumps(dict(layout=dict(zmk_keyboard='mona2'),layers=layers,combos=combos),ensure_ascii=False,indent=2)+'\n')
 template = (root/'scripts/manual.html').read_text()
 buttons = ''.join(f'<button data-id="{i}">L{i} {name}</button>' for i,name in enumerate(names))
-diagrams = '\n'.join(svg+'346">'+card+'</svg>' for card in cards)
+diagrams = '\n'.join(svg+str(h)+'">'+card+'</svg>' for h,card in panels)
 (root/'docs/index.html').write_text(template.replace('<!--buttons-->',buttons).replace('<!--cards-->',diagrams).replace('<!--rows-->','\n'.join(rows)))
