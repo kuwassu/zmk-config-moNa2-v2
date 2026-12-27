@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>moNa2 COROPIT｜操作ガイド</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.7 system-ui,sans-serif;color:#193047;background:#f4f6f8;margin:0}
+main{max-width:1140px;margin:auto;padding:28px 4% 60px}header{background:#102942;color:white;padding:28px;border-radius:22px}
+small{color:#89e1c9;letter-spacing:.13em}h1{font-size:clamp(28px,5vw,48px);margin:6px 0;line-height:1.3}
+a{color:#08695e}header a{color:#b3e9e2;margin-right:16px}h2{margin:32px 0 12px;font-size:23px}
+nav,.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}button,input,article,table{background:white;color:inherit;border:1px solid #d7e1eb;border-radius:12px;font:inherit}
+button{padding:8px 2px;font-size:14px;cursor:pointer}button[aria-pressed=true]{background:#08695e;color:white}
+#map{overflow:auto;margin-top:12px}svg{width:100%;min-width:720px}svg.off{display:none}
+.grid{grid-template-columns:repeat(3,1fr)}article{padding:18px}b{color:#08695e}p{margin:8px 0}
+input{padding:12px;width:100%;margin-bottom:12px}table{border-spacing:0;width:100%}td,th{padding:9px;text-align:left;border-bottom:1px solid #edf1f5}th{color:#3056a0}td:first-child{color:#586d80}
+@media(max-width:720px){nav{grid-template-columns:1fr 1fr}.grid{display:block}article{margin-bottom:10px}table{font-size:13px}}
+@media print{nav,input,header a{display:none}svg.off,svg{display:block;min-width:0;break-inside:avoid}tr[hidden]{display:table-row}}
+</style>
+<main>
+<header><small>MO NA 2　 /　 COROPIT　 ·　 42 KEYS</small>
+<h1>moNa2 操作ガイド</h1><p>Windows　Q + W　　 Mac　Q + W + E</p>
+<a href="#layout">配列</a><a href="#ball">ボール</a><a href="#bt">Bluetooth</a><a href="#combo">コンボ一覧</a></header>
+<h2 id="layout">01　配列を選ぶ</h2>
+<nav><!--buttons--></nav>
+<div id="map"><!--cards--></div>
+<p>記号はJIS配列を想定。キーにポインターを重ねると元の設定が表示されます。小さい画面では図を横にスクロールできます。</p>
+<div class="grid">
+<article><b>Bspc 長押し　記号と編集</b><p>H・J・K・L で ← ↓ ↑ →。Z・X・C・V で取り消し・切り取り・コピー・貼り付け。</p></article>
+<article><b>Space 長押し　数字</b><p>D を押しながら F でアプリ切替、S で逆順。S＋D または D＋F を45ms以内に同時押しすると前／次のタブ。</p></article>
+<article><b>Space 右隣　Fn</b><p>長押し＋D で Explorer／Finder。Macでは Mac Trio 側で Ctrl＋Option＋E を設定。短押しは F13、Bspc＋Space は F14。</p></article></div>
+<h2 id="ball">02　右ボールと左エンコーダー</h2>
+<div class="grid"><article><b>通常　移動とクリック</b><p>J＋K で左、K＋L で右、J＋K＋L で中クリック。左エンコーダーを回すとスクロール。</p></article>
+<article><b>Enter 長押し　スクロール</b><p>H 自由 ／ J 縦 ／ K 横。補正は Windows 1/2、Mac 1/12。M・,・. は音量−・消音・音量＋。</p></article>
+<article><b>ボールを振る</b><p>左親指 Shift ＋ ← → で前後のタブ。Fn ＋ ← → ↓ ↑ は Windows で Win＋矢印、Mac で右Ctrl＋Option＋矢印を送信。配置は Mac Trio 側で設定。</p></article></div>
+<h2 id="bt">03　接続先を選ぶ</h2>
+<article><b>J＋K＋L＋Enter → L2</b>
+<p>Y＝Win 0 ／ U＝Mac 1 ／ I＝Win 2 ／ O＝Mac 3 ／ P＝Win 4 ／ H＝Mac 5 ／ J＝Win 6。選ぶと配列も切り替わります。変更せず戻るには Esc または Enter。</p>
+<p>A・S・D・F・G・Z・X は順に 0〜6 の切断。切断後は L2 に残ります。左下3キー同時押しは現在の登録削除、Q＋W＋E＋R は全登録削除です。通常の切替には使いません。</p>
+<p>Studio は右側を USB 接続 → L2 で左親指 Shift 位置を押して解除 → Chrome／Edge から <a href="https://studio.dya.cormoran.works/">DYA Studio</a> に接続。保存済みの設定が図と異なる場合があります。</p></article>
+<h2 id="combo">04　コンボ一覧 <span id="count">35</span></h2>
+<p>キー名は基本配列の物理位置です。記号は入力先の配列設定で変わります。</p>
+<input type="search" aria-label="コンボを絞り込む" placeholder="例　J + K、クリック、L7、F14">
+<table><thead><tr><th>有効な層</th><th>同時押し</th><th>送信・動作</th></tr></thead><tbody><!--rows--></tbody></table>
+</main>
+<script>
+const buttons=[...document.querySelectorAll('button')], maps=document.querySelectorAll('svg');
+function select(i){buttons.forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);maps[j].classList.toggle('off',i!==j)})}
+buttons.forEach((b,i)=>b.onclick=()=>select(i));select(1);
+const norm=s=>s.toLowerCase().replace(/\s/g,'');
+document.querySelector('input').oninput=e=>{
+ const q=norm(e.target.value);let n=0;
+ for(const r of document.querySelectorAll('tbody tr')){
+ r.hidden=/^l\d+$/.test(q)?!norm(r.cells[0].textContent).split('/').includes(q):!norm(r.textContent).includes(q);
+ if(!r.hidden)n++}
+ document.querySelector('#count').textContent=n+' / 35';
+};
+</script></html>

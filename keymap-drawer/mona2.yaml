@@ -1,523 +1,589 @@
-layout: {zmk_keyboard: mona2}
-layers:
-  WIN:
-  - Q
-  - W
-  - E
-  - R
-  - T
-  - Y
-  - U
-  - I
-  - O
-  - P
-  - A
-  - S
-  - D
-  - F
-  - G
-  - '-'
-  - H
-  - J
-  - K
-  - L
-  - {t: ;, h: MOUSE_W}
-  - {t: Z, h: LEFT SHIFT}
-  - X
-  - C
-  - V
-  - B
-  - ':'
-  - ;
-  - N
-  - M
-  - ','
-  - .
-  - {t: /, h: BLE_W}
-  - RCTRL
-  - LEFT WIN
-  - LEFT ALT
-  - {t: '`', h: NUM_W}
-  - {t: SPACE, h: MOUSE_W}
-  - {t: '-', h: SCRL_W}
-  - ENTER
-  - BACKSPACE
-  - RIGHT SHIFT
-  MAC:
-  - Q
-  - W
-  - E
-  - R
-  - T
-  - Y
-  - U
-  - I
-  - O
-  - P
-  - A
-  - S
-  - D
-  - F
-  - G
-  - '-'
-  - H
-  - J
-  - K
-  - L
-  - {t: ;, h: MOUSE_W}
-  - {t: Z, h: LEFT SHIFT}
-  - X
-  - C
-  - V
-  - B
-  - ':'
-  - ;
-  - N
-  - M
-  - ','
-  - .
-  - {t: /, h: BLE_M}
-  - LEFT GUI
-  - LEFT WIN
-  - LEFT ALT
-  - {t: '`', h: NUM_M}
-  - {t: SPACE, h: MOUSE_M}
-  - {t: '-', h: SCRL_M}
-  - ENTER
-  - BACKSPACE
-  - RIGHT SHIFT
-  NUM_W:
-  - ESCAPE
-  - '!'
-  - '@'
-  - '#'
-  - $
-  - '='
-  - '7'
-  - '8'
-  - '9'
-  - '*'
-  - TAB
-  - '%'
-  - ^
-  - '&'
-  - '*'
-  - '%'
-  - '0'
-  - '4'
-  - '5'
-  - '6'
-  - '-'
-  - '|'
-  - (
-  - )
-  - '['
-  - ']'
-  - {t: ▽, type: trans}
-  - +
-  - .
-  - '1'
-  - '2'
-  - '3'
-  - /
-  - LCTRL
-  - LEFT GUI
-  - LEFT ALT
-  - {type: held}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - ENTER
-  - BACKSPACE
-  - RIGHT SHIFT
-  NUM_M:
-  - ESCAPE
-  - '!'
-  - '@'
-  - '#'
-  - $
-  - '='
-  - '7'
-  - '8'
-  - '9'
-  - '*'
-  - TAB
-  - '%'
-  - ^
-  - '&'
-  - '*'
-  - '%'
-  - '0'
-  - '4'
-  - '5'
-  - '6'
-  - '-'
-  - '|'
-  - (
-  - )
-  - '['
-  - ']'
-  - {t: ▽, type: trans}
-  - +
-  - .
-  - '1'
-  - '2'
-  - '3'
-  - /
-  - LEFT GUI
-  - LEFT GUI
-  - LEFT ALT
-  - {type: held}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - ENTER
-  - BACKSPACE
-  - RIGHT SHIFT
-  MOUSE_W:
-  - ESCAPE
-  - Ctl+Z
-  - UP ARROW
-  - Ctl+Y
-  - Ctl+V
-  - ^
-  - '&'
-  - '&mkp MB3'
-  - (
-  - )
-  - TAB
-  - LEFT ARROW
-  - '&screenshot'
-  - RIGHT ARROW
-  - '*'
-  - _
-  - '!'
-  - '&mkp MB1'
-  - SCRL_W
-  - '&mkp MB2'
-  - {t: '&henkan', type: held}
-  - {t: KP 0, h: LEFT SHIFT}
-  - Ctl+Y
-  - DOWN ARROW
-  - END
-  - HOME
-  - '='
-  - {t: ▽, type: trans}
-  - '['
-  - ']'
-  - '{'
-  - '}'
-  - Ctl+SPACE
-  - LCTRL
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - ENTER
-  - BACKSPACE
-  - '|'
-  MOUSE_M:
-  - ESCAPE
-  - Gui+Z
-  - UP ARROW
-  - Gui+Sft+Z
-  - Gui+V
-  - ^
-  - '&'
-  - '&mkp MB3'
-  - (
-  - )
-  - TAB
-  - LEFT ARROW
-  - Gui+Ctl+Sft+4
-  - RIGHT ARROW
-  - Gui+A
-  - _
-  - '!'
-  - '&mkp MB1'
-  - SCRL_M
-  - '&mkp MB2'
-  - Ctl+SPACE
-  - {t: KP 0, h: LEFT SHIFT}
-  - Gui+Ctl+Z
-  - DOWN ARROW
-  - Gui+RIGHT
-  - Gui+LEFT
-  - '='
-  - {t: ▽, type: trans}
-  - '['
-  - ']'
-  - '{'
-  - '}'
-  - Ctl+SPACE
-  - LCTRL
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {type: held}
-  - {t: ▽, type: trans}
-  - ENTER
-  - BACKSPACE
-  - '|'
-  SCRL_W:
-  - ESCAPE
-  - Ctl+Sft+TAB
-  - UP ARROW
-  - Ctl+TAB
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - '&mkp MB3'
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - HOME
-  - LEFT ARROW
-  - DOWN ARROW
-  - RIGHT ARROW
-  - END
-  - OUT TOG
-  - {t: ▽, type: trans}
-  - '&mkp MB1'
-  - {t: ▽, type: trans}
-  - '&mkp MB2'
-  - {t: ▽, type: trans}
-  - LEFT SHIFT
-  - Gui+Sft+LEFT ARROW
-  - {t: ▽, type: trans}
-  - Gui+Sft+RIGHT ARROW
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - '&mkp MB1'
-  - {t: ▽, type: trans}
-  - '&mkp MB2'
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {type: held}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  SCRL_M:
-  - ESCAPE
-  - Ctl+Sft+TAB
-  - UP ARROW
-  - Ctl+TAB
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - '&mkp MB3'
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - HOME
-  - LEFT ARROW
-  - DOWN ARROW
-  - RIGHT ARROW
-  - END
-  - OUT TOG
-  - {t: ▽, type: trans}
-  - '&mkp MB1'
-  - {t: ▽, type: trans}
-  - '&mkp MB2'
-  - {t: ▽, type: trans}
-  - LEFT SHIFT
-  - Gui+Sft+LEFT ARROW
-  - {t: ▽, type: trans}
-  - Gui+Sft+RIGHT ARROW
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {type: held}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  FN_W:
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - '&mkp MB1'
-  - '&mkp MB3'
-  - '&mkp MB2'
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  FN_M:
-  - A
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  BLE_W:
-  - F1
-  - F2
-  - F3
-  - F4
-  - F5
-  - '&BT0'
-  - '&BT1'
-  - {t: BT, h: '2'}
-  - {t: BT, h: '3'}
-  - {t: BT, h: '4'}
-  - F6
-  - F7
-  - F8
-  - F9
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - '&studio_unlock'
-  - {t: ▽, type: trans}
-  - '1'
-  - '2'
-  - '3'
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - '&bootloader'
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: BT CLR, type: held}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - '&bootloader'
-  - BT CLR ALL
-  BLE_M:
-  - F1
-  - F2
-  - F3
-  - F4
-  - F5
-  - '&BT0'
-  - '&BT1'
-  - {t: BT, h: '2'}
-  - {t: BT, h: '3'}
-  - {t: BT, h: '4'}
-  - F6
-  - F7
-  - F8
-  - F9
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - '&studio_unlock'
-  - {t: ▽, type: trans}
-  - '1'
-  - '2'
-  - '3'
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - '&bootloader'
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: BT CLR, type: held}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - '&bootloader'
-  - BT CLR ALL
-combos:
-- p: [39, 38]
-  k: {t: ESC, h: MOUSE_W}
-- p: [11, 12]
-  k: TAB
+{
+  "layout": {
+    "zmk_keyboard": "mona2"
+  },
+  "layers": {
+    "L0 Windows": [
+      "Q",
+      "W",
+      "E",
+      "R",
+      "T",
+      "Y",
+      "U",
+      "I",
+      "O",
+      "P",
+      "A",
+      "S",
+      "D",
+      "F",
+      "G",
+      "Home",
+      "H",
+      "J",
+      "K",
+      "L",
+      {
+        "t": "Enter",
+        "h": "L10"
+      },
+      {
+        "t": "Z",
+        "h": "Shift"
+      },
+      "X",
+      "C",
+      "V",
+      "B",
+      "Esc",
+      "Delete",
+      "N",
+      "M",
+      ",",
+      ".",
+      {
+        "t": "/",
+        "h": "Shift"
+      },
+      "Ctrl",
+      "Win",
+      "Alt",
+      {
+        "t": "Shift",
+        "h": "L3"
+      },
+      {
+        "t": "Space",
+        "h": "L6"
+      },
+      {
+        "t": "Grave",
+        "h": "L8"
+      },
+      {
+        "t": "Tab",
+        "h": "R Ctrl"
+      },
+      {
+        "t": "Bspc",
+        "h": "L4"
+      },
+      "End"
+    ],
+    "L1 Mac": [
+      "Q",
+      "W",
+      "E",
+      "R",
+      "T",
+      "Y",
+      "U",
+      "I",
+      "O",
+      "P",
+      "A",
+      "S",
+      "D",
+      "F",
+      "G",
+      "Cmd+←",
+      "H",
+      "J",
+      "K",
+      "L",
+      {
+        "t": "Enter",
+        "h": "L11"
+      },
+      {
+        "t": "Z",
+        "h": "Shift"
+      },
+      "X",
+      "C",
+      "V",
+      "B",
+      "Esc",
+      "Cmd+Bspc",
+      "N",
+      "M",
+      ",",
+      ".",
+      {
+        "t": "/",
+        "h": "Shift"
+      },
+      "Cmd",
+      "Option",
+      "R Ctrl",
+      {
+        "t": "Shift",
+        "h": "L3"
+      },
+      {
+        "t": "Space",
+        "h": "L7"
+      },
+      {
+        "t": "F13",
+        "h": "L9"
+      },
+      {
+        "t": "Tab",
+        "h": "Cmd"
+      },
+      {
+        "t": "Bspc",
+        "h": "L5"
+      },
+      "Cmd+→"
+    ],
+    "L2 接続管理": [
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "Win 0",
+      "Mac 1",
+      "Win 2",
+      "Mac 3",
+      "Win 4",
+      "切断 0",
+      "切断 1",
+      "切断 2",
+      "切断 3",
+      "切断 4",
+      "—",
+      "Mac 5",
+      "Win 6",
+      "—",
+      "—",
+      "戻る",
+      "切断 5",
+      "切断 6",
+      "—",
+      "—",
+      "—",
+      "戻る",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "Studio",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+    ],
+    "L3 タブ移動": [
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽"
+    ],
+    "L4 記号・Win": [
+      "!",
+      "Ctrl+W",
+      "F7",
+      "F2",
+      "~",
+      "Ctrl+Y",
+      "_",
+      "↑",
+      "-",
+      "%",
+      "&",
+      "'",
+      "\"",
+      "Bspc",
+      "@",
+      "▽",
+      "^",
+      "←",
+      "↓",
+      "→",
+      "F10",
+      {
+        "t": "Ctrl+Z",
+        "h": "Shift"
+      },
+      "Ctrl+X",
+      "Ctrl+C",
+      "Ctrl+V",
+      "¥",
+      "[",
+      "]",
+      "#",
+      "$",
+      ";",
+      ":",
+      "Shift",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "S+Space",
+      "▽",
+      "▽",
+      "▽",
+      "▽"
+    ],
+    "L5 記号・Mac": [
+      "!",
+      "Cmd+W",
+      "F7",
+      "Enter",
+      "~",
+      "Cmd+S+Z",
+      "_",
+      "↑",
+      "-",
+      "%",
+      "&",
+      "'",
+      "\"",
+      "Bspc",
+      "@",
+      "▽",
+      "^",
+      "←",
+      "↓",
+      "→",
+      "F10",
+      {
+        "t": "Cmd+Z",
+        "h": "Shift"
+      },
+      "Cmd+X",
+      "Cmd+C",
+      "Cmd+V",
+      "¥",
+      "[",
+      "]",
+      "#",
+      "$",
+      ";",
+      ":",
+      "Shift",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "F14",
+      "▽",
+      "▽",
+      "▽",
+      "▽"
+    ],
+    "L6 数字・Win": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "0",
+      "Ctrl+@",
+      "S+Tab",
+      "Alt",
+      "Tab",
+      "▽",
+      "0",
+      "-",
+      "4",
+      "5",
+      "6",
+      "▽",
+      "▽",
+      "Win+Ctrl+←",
+      "Win+Tab",
+      "Win+Ctrl+→",
+      "▽",
+      "▽",
+      ".",
+      "+",
+      "1",
+      "2",
+      "3",
+      "/",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "*"
+    ],
+    "L7 数字・Mac": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "0",
+      "RC+@",
+      "S+Tab",
+      "Option",
+      "Tab",
+      "▽",
+      "0",
+      "-",
+      "4",
+      "5",
+      "6",
+      "▽",
+      "▽",
+      "RC+←",
+      "RC+↑",
+      "RC+→",
+      "▽",
+      "▽",
+      ".",
+      "+",
+      "1",
+      "2",
+      "3",
+      "/",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "*"
+    ],
+    "L8 Fn・Win": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "F10",
+      "F11",
+      "F12",
+      "Win+E",
+      "▽",
+      "▽",
+      "▽",
+      "—",
+      "▽",
+      "▽",
+      "Caps",
+      "PrtSc",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽"
+    ],
+    "L9 Fn・Mac": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "F10",
+      "F11",
+      "F12",
+      "RC+Opt+E",
+      "▽",
+      "▽",
+      "▽",
+      "—",
+      "▽",
+      "▽",
+      "Caps",
+      "Cmd+$",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽"
+    ],
+    "L10 メディア・Win": [
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "明るさ−",
+      "—",
+      "明るさ＋",
+      "—",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "自由",
+      "縦",
+      "横",
+      "Ctrl",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "音量−",
+      "消音",
+      "音量＋",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "再生/停止",
+      "▽",
+      "▽"
+    ],
+    "L11 メディア・Mac": [
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "明るさ−",
+      "—",
+      "明るさ＋",
+      "—",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "自由",
+      "縦",
+      "横",
+      "R Ctrl",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "音量−",
+      "消音",
+      "音量＋",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "▽",
+      "再生/停止",
+      "▽",
+      "▽"
+    ]
+  }
+}
