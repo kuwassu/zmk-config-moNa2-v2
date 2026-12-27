@@ -10,6 +10,7 @@ moNa2 v2 の COROPIT 版に torabo-tsuki の Windows／Mac 配列を移植しま
 | T＋Y ／ G＋H | Windows ／ Mac（150ms休止後、45ms以内） |
 | Bspc 長押し | 記号・編集・矢印 |
 | Space 長押し | 数字。S＋D ／ D＋F で前後のタブ |
+| Fn＋J ／ Fn＋K | 行頭 ／ 行末（Windows は Home ／ End、Mac は ⌘＋← ／ ⌘＋→） |
 | Space 右隣を長押し | Fn。右ボールでウィンドウ配置、D で Explorer／Finder |
 | 左親指 Shift ＋右ボール ← → | 前後のタブ |
 | Enter 長押し＋右ボール | スクロール。H／J／K で自由／縦／横 |
