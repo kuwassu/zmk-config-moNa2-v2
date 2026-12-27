@@ -16,7 +16,7 @@ input{padding:12px;width:100%;margin-bottom:12px}table{border-spacing:0;width:10
 </style>
 <main>
 <header><small>MO NA 2　 /　 COROPIT　 ·　 42 KEYS</small>
-<h1>moNa2 操作ガイド</h1><p>Windows　Q + W　　 Mac　Q + W + E</p>
+<h1>moNa2 操作ガイド</h1><p>基本配列で Q＋W → Esc、A＋S → Tab（45ms以内）。配列切替は150ms以上入力を止めてから、T＋Y → Windows、G＋H → Mac（45ms以内）。</p>
 <a href="#layout">配列</a><a href="#ball">ボール</a><a href="#bt">Bluetooth</a><a href="#combo">コンボ一覧</a></header>
 <h2 id="layout">01　配列を選ぶ</h2>
 <nav><!--buttons--></nav>
@@ -35,7 +35,7 @@ input{padding:12px;width:100%;margin-bottom:12px}table{border-spacing:0;width:10
 <p>Y＝Win 0 ／ U＝Mac 1 ／ I＝Win 2 ／ O＝Mac 3 ／ P＝Win 4 ／ H＝Mac 5 ／ J＝Win 6。選ぶと配列も切り替わります。変更せず戻るには Esc または Enter。</p>
 <p>A・S・D・F・G・Z・X は順に 0〜6 の切断。切断後は L2 に残ります。左下3キー同時押しは現在の登録削除、Q＋W＋E＋R は全登録削除です。通常の切替には使いません。</p>
 <p>Studio は右側を USB 接続 → L2 で左親指 Shift 位置を押して解除 → Chrome／Edge から <a href="https://studio.dya.cormoran.works/">DYA Studio</a> に接続。保存済みの設定が図と異なる場合があります。</p></article>
-<h2 id="combo">04　コンボ一覧 <span id="count">35</span></h2>
+<h2 id="combo">04　コンボ一覧 <span id="count">37</span></h2>
 <p>キー名は基本配列の物理位置です。記号は入力先の配列設定で変わります。</p>
 <input type="search" aria-label="コンボを絞り込む" placeholder="例　J + K、クリック、L7、F14">
 <table><thead><tr><th>有効な層</th><th>同時押し</th><th>送信・動作</th></tr></thead><tbody><!--rows--></tbody></table>
@@ -50,6 +50,6 @@ document.querySelector('input').oninput=e=>{
  for(const r of document.querySelectorAll('tbody tr')){
  r.hidden=/^l\d+$/.test(q)?!norm(r.cells[0].textContent).split('/').includes(q):!norm(r.textContent).includes(q);
  if(!r.hidden)n++}
- document.querySelector('#count').textContent=n+' / 35';
+ document.querySelector('#count').textContent=n+' / 37';
 };
 </script></html>

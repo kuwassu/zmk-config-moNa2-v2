@@ -2,11 +2,12 @@
 
 [操作ガイド](docs/index.html) · [全12層の配列図](keymap-drawer/mona2.svg) · [キーマップ](config/mona2.keymap)
 
-moNa2 v2 の COROPIT 版に torabo-tsuki の Windows／Mac 配列を移植しました。操作ガイドは `docs/index.html` をダウンロードしてブラウザで開くと、レイヤー切替と35コンボの検索が使えます。
+moNa2 v2 の COROPIT 版に torabo-tsuki の Windows／Mac 配列を移植しました。操作ガイドは `docs/index.html` をダウンロードしてブラウザで開くと、レイヤー切替と37コンボの検索が使えます。
 
 | 操作 | 結果 |
 | --- | --- |
-| Q＋W ／ Q＋W＋E | Windows ／ Mac |
+| Q＋W ／ A＋S | Esc ／ Tab（45ms以内） |
+| T＋Y ／ G＋H | Windows ／ Mac（150ms休止後、45ms以内） |
 | Bspc 長押し | 記号・編集・矢印 |
 | Space 長押し | 数字。S＋D ／ D＋F で前後のタブ |
 | Space 右隣を長押し | Fn。右ボールでウィンドウ配置、D で Explorer／Finder |
