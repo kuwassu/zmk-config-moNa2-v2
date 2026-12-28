@@ -85,6 +85,7 @@
     status = "okay";
     // Keep typing on the base layer while moving the ball; use click combos.
     input-processors =
+        <&zip_xy_scaler 3 2>,
         <&mouse_runtime_input_processor>;
 
     win-gesture-mouse {

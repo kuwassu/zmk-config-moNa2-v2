@@ -34,7 +34,7 @@ Mac の F13（Space 右隣）、F14（Bspc＋Space）、Finder とウィンド�
 - BT層の左下3キーは、左端が「前へ」、中央は単独で無効、右端が「次へ」。0〜6を循環し、OS配列を変えずにBT層に残ります。切替後はEscかEnterで戻ります。3キー同時押しは現在の登録を削除するので、移動は1キーずつ押してください。
 - 接続管理で Y／U／I／O／P／H／J を押すと順に接続先 0〜6 を選択し、偶数は Windows、奇数は Mac に切り替わります。
 - [DYA Studio](https://studio.dya.cormoran.works/) は右側を USB 接続し、接続管理で左親指 Shift の位置を押して解除します。Studio で保存した配列が図より優先される場合があります。
-- `bash scripts/docker.sh` でビルドし、左に `firmware/mona2_left.uf2`、右に `firmware/mona2_right_COROPIT.uf2` を書き込みます。PMW3610 は 600 CPI、X のみ反転です。初回は両配列、ボールの方向、エンコーダー、Studio 接続を確認してください。
+- `bash scripts/docker.sh` でビルドし、左に `firmware/mona2_left.uf2`、右に `firmware/mona2_right_COROPIT.uf2` を書き込みます。PMW3610 は 600 CPI、X のみ反転です。右ボールのカーソル移動量はWindows・Mac共通で1.5倍です。スクロールとジェスチャーにはこの倍率を適用しません。初回は両配列、ボールの方向、エンコーダー、Studio 接続を確認してください。
 
 ## ランプの見方
 
