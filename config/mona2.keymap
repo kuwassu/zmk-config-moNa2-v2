@@ -410,7 +410,7 @@ ccw-binding = <&msc SCRL_UP>;
 &none                   &none                   &none                   &none                   &none                   &rmacro 1               &rmacro 2               &rmacro 3               &rmacro 4               &rmacro 5
 &bt BT_DISC 0           &bt BT_DISC 1           &bt BT_DISC 2           &bt BT_DISC 3           &bt BT_DISC 4           &none                   &rmacro 6               &rmacro 7               &none                   &none                   &tog 2
 &bt BT_DISC 5           &bt BT_DISC 6           &none                   &none                   &none                   &tog 2                  &none                   &none                   &none                   &none                   &none                   &none
-&none                   &none                   &none                   &rmacro 0               &none                   &none                   &none                   &none                   &none
+&bt BT_PRV              &none                   &bt BT_NXT              &rmacro 0               &none                   &none                   &none                   &none                   &none
             >;
             sensor-bindings = <&rsr_default>, <&inc_dec_kp C_VOL_DN C_VOL_UP>;
         };
