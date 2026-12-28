@@ -19,7 +19,7 @@ moNa2 v2 の COROPIT 版に torabo-tsuki の Windows／Mac 配列を移植しま
 
 記号層（Bspc長押し）では、左親指Shift＋カンマで＋、Shift＋ピリオドで＊。M＋カンマ、カンマ＋ピリオドは角括弧（日本語入力時は「 」）です。
 
-Mac の F13（Space 右隣）、F14（Bspc＋Space）、Finder とウィンドウ配置は Mac Trio 側の設定に依存します。左エンコーダーはスクロール用です。
+Mac の F13（Space 右隣）、F14（Bspc＋Space）、Finder とウィンドウ配置は Mac Trio 側の設定に依存します。左エンコーダーは時計回りで下、反時計回りで上にスクロールします。
 
 ## 配列図
 
@@ -34,7 +34,7 @@ Mac の F13（Space 右隣）、F14（Bspc＋Space）、Finder とウィンド�
 - BT層の左下3キーは、左端が「前へ」、中央は単独で無効、右端が「次へ」。0〜6を循環し、OS配列を変えずにBT層に残ります。切替後はEscかEnterで戻ります。3キー同時押しは現在の登録を削除するので、移動は1キーずつ押してください。
 - 接続管理で Y／U／I／O／P／H／J を押すと順に接続先 0〜6 を選択し、偶数は Windows、奇数は Mac に切り替わります。
 - [DYA Studio](https://studio.dya.cormoran.works/) は右側を USB 接続し、接続管理で左親指 Shift の位置を押して解除します。Studio で保存した配列が図より優先される場合があります。
-- `bash scripts/docker.sh` でビルドし、左に `firmware/mona2_left.uf2`、右に `firmware/mona2_right_COROPIT.uf2` を書き込みます。PMW3610 は 600 CPI、X のみ反転です。右ボールのカーソル移動量はWindows・Mac共通で1.5倍です。スクロールとジェスチャーにはこの倍率を適用しません。初回は両配列、ボールの方向、エンコーダー、Studio 接続を確認してください。
+- `bash scripts/docker.sh` でビルドし、左に `firmware/mona2_left.uf2`、右に `firmware/mona2_right_COROPIT.uf2` を書き込みます。PMW3610 は 600 CPI、X のみ反転です。右ボールのカーソル移動量はWindows・Mac共通で通常1.5倍、Space長押し中の数字層では通常の1/5（0.3倍）です。スクロールとジェスチャーにはこの倍率を適用しません。初回は両配列、ボールの方向、エンコーダー、Studio 接続を確認してください。
 
 ## ランプの見方
 

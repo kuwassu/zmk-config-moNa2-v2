@@ -6,6 +6,16 @@
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
 
+// A 16 ms encoder pulse must produce at least one scroll step.
+#undef ZMK_POINTING_DEFAULT_SCRL_VAL
+#define ZMK_POINTING_DEFAULT_SCRL_VAL 100
+
+&msc {
+    trigger-period-ms = <10>;
+    delay-ms = <0>;
+    time-to-max-speed-ms = <0>;
+    acceleration-exponent = <0>;
+};
 
 / {
     behaviors {
