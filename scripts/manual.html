@@ -17,7 +17,7 @@ input{padding:12px;width:100%;margin-bottom:12px}table{border-spacing:0;width:10
 <main>
 <header><small>MO NA 2　 /　 COROPIT　 ·　 42 KEYS</small>
 <h1>moNa2 操作ガイド</h1><p>基本配列で Q＋W → Esc、A＋S → Tab（45ms以内）。配列切替は150ms以上入力を止めてから、T＋Y → Windows、G＋H → Mac（45ms以内）。</p>
-<a href="#layout">配列</a><a href="#ball">ボール</a><a href="#bt">Bluetooth</a><a href="#combo">コンボ一覧</a></header>
+<a href="#layout">配列</a><a href="#ball">ボール</a><a href="#bt">Bluetooth</a><a href="#led">ランプ</a><a href="#combo">コンボ一覧</a></header>
 <h2 id="layout">01　配列を選ぶ</h2>
 <nav><!--buttons--></nav>
 <div id="map"><!--cards--></div>
@@ -34,10 +34,26 @@ input{padding:12px;width:100%;margin-bottom:12px}table{border-spacing:0;width:10
 <article><b>J＋K＋L＋Enter → L2</b>
 <p>Y＝Win 0 ／ U＝Mac 1 ／ I＝Win 2 ／ O＝Mac 3 ／ P＝Win 4 ／ H＝Mac 5 ／ J＝Win 6。選ぶと配列も切り替わります。変更せず戻るには Esc または Enter。</p>
 <p>BT層の左下3キーは、左端が「前へ」、中央は単独で無効、右端が「次へ」。0〜6を循環し、OS配列を変えずにBT層に残ります。切替後はEscかEnterで戻ります。3キー同時押しは現在の登録を削除するので、移動は1キーずつ押してください。</p>
-<p>右側のRGBはWindows・Macとも通常は消灯し、配列が変わると青で1回（約150ms）光ります。両OS共通でBT層は緑、記号層は青、数字層は水色です。充電中はXIAO nRF52840基板の専用ランプが点灯し、満充電で消灯します。接続・電池の一時表示が終わってから確認してください。接続中はOSのキーボードビューアで「/」を長押しし、右Shiftが点灯すれば基本配列です。BT層では「/」は無効です。未接続時はこの方法で判別できません。</p>
 <p>A・S・D・F・G・Z・X は順に 0〜6 の切断。切断後は L2 に残ります。左下3キー同時押しは現在の登録削除、Q＋W＋E＋R は全登録削除です。通常の切替には使いません。</p>
 <p>Studio は右側を USB 接続 → L2 で左親指 Shift 位置を押して解除 → Chrome／Edge から <a href="https://studio.dya.cormoran.works/">DYA Studio</a> に接続。保存済みの設定が図と異なる場合があります。</p></article>
-<h2 id="combo">04　コンボ一覧 <span id="count">35</span></h2>
+<p>接続先は0〜6の7枠です。35コンボと8マクロはZMK標準の定義を使います。DYA Studioでの配列・接続先の編集は引き続き利用できます。コンボとマクロの変更は config/mona2.keymap を編集して再ビルドします。</p>
+<h2 id="led">04　ランプの見方</h2>
+<article>USB-C端子を上にしてXIAO基板の表側を見ると、端子のすぐ右に充電専用LED、その下にRGBがあります。起動時のRGBは電池残量 → 接続状態の順に光ります。右側は一時表示が終わると、現在の最上位レイヤーの色に戻ります。 <a href="https://files.seeedstudio.com/wiki/XIAO-BLE/XIAO_nRF52840_front_pinout.png">基板の位置図</a></article>
+<table><thead><tr><th>場面</th><th>色と時間</th><th>意味</th></tr></thead><tbody>
+<tr><td>左右各側の充電専用LED</td><td><b>赤 ／ 消灯</b></td><td>充電中は赤。満充電または未充電時は消灯。消灯だけでは満充電かどうかは判断できません。</td></tr>
+<tr><td>起動直後のRGB・各側約2秒</td><td><b>緑 ／ 黄 ／ 赤 ／ 紫</b></td><td>各側の電池残量。30%以上は緑、20〜29%は黄、1〜19%は赤、0%または取得できない場合は紫。</td></tr>
+<tr><td>電池残量の変化・左右</td><td><b>赤 約2秒</b></td><td>残量が1〜10%の範囲で変化したとき。</td></tr>
+<tr><td>左の接続表示・約1秒</td><td><b>青 ／ 赤</b></td><td>右側と接続済みなら青、未接続なら赤。PCとの接続状態は右側で確認します。</td></tr>
+<tr><td>右の接続表示・約1秒</td><td><b>青 ／ 黄 ／ 赤</b></td><td>選択中のBT枠が接続済みなら青、未登録なら黄、登録済みで未接続なら赤。USB専用の点灯はありません。</td></tr>
+<tr><td>右・通常配列 L0／L1</td><td><b>消灯</b></td><td>Windows・Mac共通。配列が変わったときだけ青で約150ms光ります。</td></tr>
+<tr><td>右・接続管理 L2</td><td><b>緑</b></td><td>前・次で移動した後も緑。Esc／Enterで終了。Y・U・I・O・P・H・Jで直接選択すると自動で終了します。</td></tr>
+<tr><td>右・左親指Shift L3</td><td><b>黄</b></td><td>タブ移動用の層を保持している間。</td></tr>
+<tr><td>右・記号 L4／L5</td><td><b>青</b></td><td>Bspc長押し中。</td></tr>
+<tr><td>右・数字 L6／L7</td><td><b>水色</b></td><td>Space長押し中。</td></tr>
+<tr><td>右・Fn L8／L9、メディア L10／L11</td><td><b>消灯</b></td><td>Space右隣またはEnterの長押し中。</td></tr>
+</tbody></table>
+<p>例：左が緑 → 青、右が緑 → 黄なら、両側とも電池は30%以上で左右間は接続済み、右の選択先は未登録です。Uで未登録のBT1へ移ると、黄のあとにMacへの切替で短く青が光ることがあります。この青だけでは接続成功を判定できません。</p>
+<h2 id="combo">05　コンボ一覧 <span id="count">35</span></h2>
 <p>キー名は基本配列の物理位置です。記号は入力先の配列設定で変わります。</p>
 <input type="search" aria-label="コンボを絞り込む" placeholder="例　J + K、クリック、L7、F14">
 <table><thead><tr><th>有効な層</th><th>同時押し</th><th>送信・動作</th></tr></thead><tbody><!--rows--></tbody></table>

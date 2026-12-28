@@ -45,9 +45,10 @@ def decode(raw, layer):
         if args[0]=='BT_DISC':
             return '切断 '+args[1]
         return {'BT_PRV':'← 前へ','BT_NXT':'次へ →','BT_CLR':'現在の登録を削除','BT_CLR_ALL':'全登録を削除'}[args[0]]
-    if op == 'rmacro':
-        idx = int(args[0])-1
-        return 'Studio' if idx<0 else ('Win ' if idx%2==0 else 'Mac ')+str(idx)
+    if op == 'studio_exit':
+        return 'Studio'
+    if re.fullmatch(r'(win|mac)_bt[0-6]', op):
+        return op[:3].title()+' '+op[-1]
     if op == 'tog':
         return '戻る' if layer==2 else '接続管理'
     if op == 'scroll_mode':

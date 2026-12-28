@@ -2,7 +2,6 @@
 #include <mouse-gesture.dtsi>
 #include <zephyr/dt-bindings/input/input-event-codes.h>
 #include <behaviors.dtsi>
-#include <behaviors/runtime_macro.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
@@ -82,7 +81,7 @@ ccw-binding = <&msc SCRL_UP>;
     };
 
     combos {
-        compatible = "cormoran,runtime-combo-defaults";
+        compatible = "zmk,combos";
 
         question_mark {
             bindings = <&kp LS(FSLH)>;
@@ -330,51 +329,59 @@ ccw-binding = <&msc SCRL_UP>;
 
     macros {
         studio_exit: studio_exit {
-            compatible = "cormoran,runtime-macro-default";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
             bindings = <&studio_unlock &tog 2>;
-            macro-name = "STUDIO_EXIT";
+            label = "STUDIO_EXIT";
         };
 
         win_bt0: win_bt0 {
-            compatible = "cormoran,runtime-macro-default";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
             bindings = <&bt BT_SEL 0 &to 0>;
-            macro-name = "WIN_BT0";
+            label = "WIN_BT0";
         };
 
         mac_bt1: mac_bt1 {
-            compatible = "cormoran,runtime-macro-default";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
             bindings = <&bt BT_SEL 1 &to 1>;
-            macro-name = "MAC_BT1";
+            label = "MAC_BT1";
         };
 
         win_bt2: win_bt2 {
-            compatible = "cormoran,runtime-macro-default";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
             bindings = <&bt BT_SEL 2 &to 0>;
-            macro-name = "WIN_BT2";
+            label = "WIN_BT2";
         };
 
         mac_bt3: mac_bt3 {
-            compatible = "cormoran,runtime-macro-default";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
             bindings = <&bt BT_SEL 3 &to 1>;
-            macro-name = "MAC_BT3";
+            label = "MAC_BT3";
         };
 
         win_bt4: win_bt4 {
-            compatible = "cormoran,runtime-macro-default";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
             bindings = <&bt BT_SEL 4 &to 0>;
-            macro-name = "WIN_BT4";
+            label = "WIN_BT4";
         };
 
         mac_bt5: mac_bt5 {
-            compatible = "cormoran,runtime-macro-default";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
             bindings = <&bt BT_SEL 5 &to 1>;
-            macro-name = "MAC_BT5";
+            label = "MAC_BT5";
         };
 
         win_bt6: win_bt6 {
-            compatible = "cormoran,runtime-macro-default";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
             bindings = <&bt BT_SEL 6 &to 0>;
-            macro-name = "WIN_BT6";
+            label = "WIN_BT6";
         };
     };
 
@@ -407,10 +414,10 @@ ccw-binding = <&msc SCRL_UP>;
         // No transparent bindings: unrelated keys cannot type or click here.
         L2_bt_select {
             bindings = <
-&none                   &none                   &none                   &none                   &none                   &rmacro 1               &rmacro 2               &rmacro 3               &rmacro 4               &rmacro 5
-&bt BT_DISC 0           &bt BT_DISC 1           &bt BT_DISC 2           &bt BT_DISC 3           &bt BT_DISC 4           &none                   &rmacro 6               &rmacro 7               &none                   &none                   &tog 2
+&none                   &none                   &none                   &none                   &none                   &win_bt0               &mac_bt1               &win_bt2               &mac_bt3               &win_bt4
+&bt BT_DISC 0           &bt BT_DISC 1           &bt BT_DISC 2           &bt BT_DISC 3           &bt BT_DISC 4           &none                   &mac_bt5               &win_bt6               &none                   &none                   &tog 2
 &bt BT_DISC 5           &bt BT_DISC 6           &none                   &none                   &none                   &tog 2                  &none                   &none                   &none                   &none                   &none                   &none
-&bt BT_PRV              &none                   &bt BT_NXT              &rmacro 0               &none                   &none                   &none                   &none                   &none
+&bt BT_PRV              &none                   &bt BT_NXT              &studio_exit               &none                   &none                   &none                   &none                   &none
             >;
             sensor-bindings = <&rsr_default>, <&inc_dec_kp C_VOL_DN C_VOL_UP>;
         };
