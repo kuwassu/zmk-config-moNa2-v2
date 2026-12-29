@@ -34,12 +34,13 @@ input{padding:12px;width:100%;margin-bottom:12px}table{border-spacing:0;width:10
 <div id="map"><!--cards--></div>
 <p>オレンジは2キー（境目の左右、または細線の両端）、緑は3キー（上側）、紫は4キー（下側）の同時押しです。バッジのキー名は基本配列の位置を示します。記号はJIS配列を想定。キーにポインターを重ねると元の設定が表示されます。小さい画面では図を横にスクロールできます。</p>
 <div class="grid">
-<article><b>Bspc 長押し　記号と編集</b><p>記号層（Bspc長押し）では、左親指Shift＋カンマで＋、Shift＋ピリオドで＊。M＋カンマ、カンマ＋ピリオドは角括弧（日本語入力時は「 」）です。H・J・K・L で ← ↓ ↑ →。Z・X・C・V で取り消し・切り取り・コピー・貼り付け。</p></article>
+<article><b>基本層の3キー同時押し</b><p>基本層限定で W＋E＋R ／ U＋I＋O → Windows は Win、Mac は右Ctrl＋Space。</p></article>
+<article><b>Bspc 長押し　記号と編集</b><p>記号層（Bspc長押し）では、J＋K → +、K＋L → *（JIS）。J＋K＋Lの割り当てはありません。M＋カンマ、カンマ＋ピリオドは角括弧（日本語入力時は「 」）です。J・K・L は単独で ← ↓ →、I で ↑。Z・X・C・V で取り消し・切り取り・コピー・貼り付け。</p></article>
 <article><b>Space 長押し　数字</b><p>D を押しながら F でアプリ切替、S で逆順。S＋D または D＋F を45ms以内に同時押しすると前／次のタブ。</p></article>
 <article><b>Space 右隣　Fn</b><p>Space右隣を長押しして、J で行頭、K で行末へ移動します。Windows は Home／End、Mac は ⌘＋←／⌘＋→ を送信します。D で Explorer／Finder。Macでは Mac Trio 側で Ctrl＋Option＋E を設定。短押しは F13、Bspc＋Space は F14。</p></article></div>
 <h2 id="ball">02　右ボールと左エンコーダー</h2>
-<p>右ボールのカーソル移動量はWindows・Mac共通で通常1.5倍、Space長押し中の数字層では通常の1/5（0.3倍）です。スクロールとジェスチャーにはこの倍率を適用しません。</p>
-<div class="grid"><article><b>基本・数字・記号層　クリック</b><p>J＋K で左、K＋L で右、J＋K＋L で中クリック。左エンコーダーは時計回りで下、反時計回りで上にスクロール。</p></article>
+<p>右ボールのカーソル移動量はWindows・Mac共通で通常1.8倍、Space長押し中の数字層では通常の1/5（0.36倍）です。スクロールとジェスチャーにはこの倍率を適用しません。</p>
+<div class="grid"><article><b>基本・数字層　クリック</b><p>J＋K で左、K＋L で右、J＋K＋L で中クリック。左エンコーダーは1回の入力で2段分。時計回りで下、反時計回りで上にスクロール。</p></article>
 <article><b>Enter 長押し　スクロール</b><p>H 自由 ／ J 縦 ／ K 横。補正は Windows 1/2、Mac 1/12。M・,・. は音量−・消音・音量＋。</p></article>
 <article><b>ボールを振る</b><p>左親指 Shift ＋ ← → で前後のタブ。Fn ＋ ← → ↓ ↑ は Windows で Win＋矢印、Mac で右Ctrl＋Option＋矢印を送信。配置は Mac Trio 側で設定。</p></article></div>
 <h2 id="bt">03　接続先を選ぶ</h2>
@@ -48,7 +49,7 @@ input{padding:12px;width:100%;margin-bottom:12px}table{border-spacing:0;width:10
 <p>BT層の左下3キーは、左端が「前へ」、中央は単独で無効、右端が「次へ」。0〜6を循環し、OS配列を変えずにBT層に残ります。切替後はEscかEnterで戻ります。3キー同時押しは現在の登録を削除するので、移動は1キーずつ押してください。</p>
 <p>A・S・D・F・G・Z・X は順に 0〜6 の切断。切断後は L2 に残ります。左下3キー同時押しは現在の登録削除、Q＋W＋E＋R は全登録削除です。通常の切替には使いません。</p>
 <p>Studio は右側を USB 接続 → L2 で左親指 Shift 位置を押して解除 → Chrome／Edge から <a href="https://studio.dya.cormoran.works/">DYA Studio</a> に接続。保存済みの設定が図と異なる場合があります。</p></article>
-<p>接続先は0〜6の7枠です。35コンボと8マクロはZMK標準の定義を使います。DYA Studioでの配列・接続先の編集は引き続き利用できます。コンボとマクロの変更は config/mona2.keymap を編集して再ビルドします。</p>
+<p>接続先は0〜6の7枠です。37コンボと8マクロはZMK標準の定義を使います。DYA Studioでの配列・接続先の編集は引き続き利用できます。コンボとマクロの変更は config/mona2.keymap を編集して再ビルドします。</p>
 <h2 id="led">04　ランプの見方</h2>
 <article>USB-C端子を上にしてXIAO基板の表側を見ると、端子のすぐ右に充電専用LED、その下にRGBがあります。起動時のRGBは電池残量 → 接続状態の順に光ります。右側は一時表示が終わると、現在の最上位レイヤーの色に戻ります。 <a href="https://files.seeedstudio.com/wiki/XIAO-BLE/XIAO_nRF52840_front_pinout.png">基板の位置図</a></article>
 <table class="led-table"><thead><tr><th>場面</th><th>色と時間</th><th>意味</th></tr></thead><tbody>
@@ -65,7 +66,7 @@ input{padding:12px;width:100%;margin-bottom:12px}table{border-spacing:0;width:10
 <tr><td>右・Fn L8／L9、メディア L10／L11</td><td><span class="led led-off">消灯</span></td><td>Space右隣またはEnterの長押し中。</td></tr>
 </tbody></table>
 <p>例：左が<span class="led led-green">緑</span> → <span class="led led-blue">青</span>、右が<span class="led led-green">緑</span> → <span class="led led-yellow">黄</span>なら、両側とも電池は30%以上で左右間は接続済み、右の選択先は未登録です。Uで未登録のBT1へ移ると、<span class="led led-yellow">黄</span>のあとにMacへの切替で短く<span class="led led-blue">青</span>が光ることがあります。この<span class="led led-blue">青</span>だけでは接続成功を判定できません。</p>
-<h2 id="combo">05　コンボ一覧 <span id="count">35</span></h2>
+<h2 id="combo">05　コンボ一覧 <span id="count">37</span></h2>
 <p>キー名は基本配列の物理位置です。記号は入力先の配列設定で変わります。</p>
 <input type="search" aria-label="コンボを絞り込む" placeholder="例　J + K、クリック、L7、F14">
 <table><thead><tr><th>有効な層</th><th>同時押し</th><th>送信・動作</th></tr></thead><tbody><!--rows--></tbody></table>
@@ -80,6 +81,6 @@ document.querySelector('input').oninput=e=>{
  for(const r of document.querySelectorAll('tbody tr')){
  r.hidden=/^l\d+$/.test(q)?!norm(r.cells[0].textContent).split('/').includes(q):!norm(r.textContent).includes(q);
  if(!r.hidden)n++}
- document.querySelector('#count').textContent=n+' / 35';
+ document.querySelector('#count').textContent=n+' / 37';
 };
 </script></html>

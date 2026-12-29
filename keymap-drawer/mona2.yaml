@@ -830,14 +830,34 @@
         17,
         18
       ],
+      "k": "+",
+      "l": [
+        "L4 記号・Win",
+        "L5 記号・Mac"
+      ]
+    },
+    {
+      "p": [
+        17,
+        18
+      ],
       "k": "左クリック",
       "l": [
         "L0 Windows",
         "L1 Mac",
-        "L4 記号・Win",
-        "L5 記号・Mac",
         "L6 数字・Win",
         "L7 数字・Mac"
+      ]
+    },
+    {
+      "p": [
+        18,
+        19
+      ],
+      "k": "*",
+      "l": [
+        "L4 記号・Win",
+        "L5 記号・Mac"
       ]
     },
     {
@@ -849,8 +869,6 @@
       "l": [
         "L0 Windows",
         "L1 Mac",
-        "L4 記号・Win",
-        "L5 記号・Mac",
         "L6 数字・Win",
         "L7 数字・Mac"
       ]
@@ -865,8 +883,6 @@
       "l": [
         "L0 Windows",
         "L1 Mac",
-        "L4 記号・Win",
-        "L5 記号・Mac",
         "L6 数字・Win",
         "L7 数字・Mac"
       ]
@@ -927,10 +943,7 @@
       ],
       "k": "Win",
       "l": [
-        "L0 Windows",
-        "L4 記号・Win",
-        "L6 数字・Win",
-        "L8 Fn・Win"
+        "L0 Windows"
       ]
     },
     {
@@ -939,12 +952,9 @@
         2,
         3
       ],
-      "k": "R Ctrl",
+      "k": "Ctrl+Space",
       "l": [
-        "L1 Mac",
-        "L5 記号・Mac",
-        "L7 数字・Mac",
-        "L9 Fn・Mac"
+        "L1 Mac"
       ]
     },
     {
@@ -955,10 +965,7 @@
       ],
       "k": "Win",
       "l": [
-        "L0 Windows",
-        "L4 記号・Win",
-        "L6 数字・Win",
-        "L8 Fn・Win"
+        "L0 Windows"
       ]
     },
     {
@@ -967,12 +974,9 @@
         7,
         8
       ],
-      "k": "R Ctrl",
+      "k": "Ctrl+Space",
       "l": [
-        "L1 Mac",
-        "L5 記号・Mac",
-        "L7 数字・Mac",
-        "L9 Fn・Mac"
+        "L1 Mac"
       ]
     },
     {

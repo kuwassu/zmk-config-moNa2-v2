@@ -8,7 +8,7 @@
 
 // A 16 ms encoder pulse must produce at least one scroll step.
 #undef ZMK_POINTING_DEFAULT_SCRL_VAL
-#define ZMK_POINTING_DEFAULT_SCRL_VAL 100
+#define ZMK_POINTING_DEFAULT_SCRL_VAL 200
 
 &msc {
     trigger-period-ms = <10>;
@@ -254,22 +254,34 @@ ccw-binding = <&msc SCRL_UP>;
             layers = <4 5>;
         };
 
+        symbol_plus {
+            bindings = <&kp LS(SEMI)>;
+            key-positions = <17 18>;
+            layers = <4 5>;
+        };
+
         left_click {
             bindings = <&mkp LCLK>;
             key-positions = <17 18>;
-            layers = <0 1 4 5 6 7>;
+            layers = <0 1 6 7>;
+        };
+
+        symbol_multiply {
+            bindings = <&kp LS(APOS)>;
+            key-positions = <18 19>;
+            layers = <4 5>;
         };
 
         right_click {
             bindings = <&mkp RCLK>;
             key-positions = <18 19>;
-            layers = <0 1 4 5 6 7>;
+            layers = <0 1 6 7>;
         };
 
         middle_click {
             bindings = <&mkp MCLK>;
             key-positions = <17 18 19>;
-            layers = <0 1 4 5 6 7>;
+            layers = <0 1 6 7>;
         };
 
         undo_click {
@@ -299,25 +311,25 @@ ccw-binding = <&msc SCRL_UP>;
         left_win_win {
             bindings = <&kp LGUI>;
             key-positions = <1 2 3>;
-            layers = <0 4 6 8>;
+            layers = <0>;
         };
 
         left_mac_ctrl {
-            bindings = <&kp RCTRL>;
+            bindings = <&kp RC(SPACE)>;
             key-positions = <1 2 3>;
-            layers = <1 5 7 9>;
+            layers = <1>;
         };
 
         right_win_win {
             bindings = <&kp LEFT_GUI>;
             key-positions = <6 7 8>;
-            layers = <0 4 6 8>;
+            layers = <0>;
         };
 
         right_mac_ctrl {
-            bindings = <&kp RCTRL>;
+            bindings = <&kp RC(SPACE)>;
             key-positions = <6 7 8>;
-            layers = <1 5 7 9>;
+            layers = <1>;
         };
 
         qw_escape {

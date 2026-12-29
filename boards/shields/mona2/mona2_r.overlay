@@ -85,7 +85,7 @@
     status = "okay";
     // Keep typing on the base layer while moving the ball; use click combos.
     input-processors =
-        <&zip_xy_scaler 3 2>,
+        <&zip_xy_scaler 9 5>,
         <&mouse_runtime_input_processor>;
 
     win-gesture-mouse {
@@ -131,8 +131,8 @@
     };
 
     precision-pointer {
-        // One fifth of normal (3/2), after gesture and scroll overrides.
+        // One fifth of normal (9/5), after gesture and scroll overrides.
         layers = <6 7>;
-        input-processors = <&zip_xy_scaler 3 10>, <&mouse_runtime_input_processor>;
+        input-processors = <&zip_xy_scaler 9 25>, <&mouse_runtime_input_processor>;
     };
 };
