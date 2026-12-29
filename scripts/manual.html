@@ -46,7 +46,7 @@ input{padding:12px;width:100%;margin-bottom:12px}table{border-spacing:0;width:10
 <h2 id="bt">03　接続先を選ぶ</h2>
 <article><b>J＋K＋L＋Enter → L2</b>
 <p>Y ／ U ／ I ／ O ／ P → BT0〜4 を選択して終了。Esc または Enter で戻る。</p>
-<article class="card"><h3>OS自動判別</h3><p>USB・Bluetoothとも出力中の接続先からWindows／Macを推定します。判別できないときは現在の配列を維持します。</p><p>基本層で T＋Y → Windows 固定、G＋H → Mac 固定。BTの手動固定は別の枠に移ると解除されます。直接選択でも前・次でも、BT0 → BT1 → BT0 と戻ると自動判別です。再起動でも解除されます。USBではケーブルを抜くまで有効です。接続管理で H → 現在の出力先を自動判別に戻す → Esc／Enter で終了。</p><details><summary>切り替わらないとき</summary><p>BTの初回判別にはペアリング時の通信を使います。既存の登録や再接続では通信が省略されることがあります。誤判定時は手動で指定してください。USBで充電しながらBT側を設定するときは、先に出力先をBTにします。</p></details></article>
+<article class="card"><h3>OS自動判別</h3><p>USB・Bluetoothとも出力中の接続先からWindows／Macを推定します。BTは起動時に接続先の判別履歴を復元します。履歴がない場合は同じ機器で最後に手動指定した配列を仮に使い、どちらもない場合は現在の配列を維持します。</p><p>基本層で T＋Y → Windows 固定、G＋H → Mac 固定。BTの手動固定は別の枠に移ると解除されます。直接選択でも前・次でも、BT0 → BT1 → BT0 と戻ると自動判別です。再起動でも解除されます。USBではケーブルを抜くまで有効です。接続管理で H → 現在の出力先を自動判別に戻す → Esc／Enter で終了。</p><details><summary>切り替わらないとき</summary><p>BTは対象の機器情報の読み取りが約1秒途切れた時点で判別します。既存の登録や再接続では通信が省略されることがあります。更新後に履歴がなければ、Macに接続してG＋Hを一度押し、再起動後にMac配列に戻るか確認してください。手動固定の解除後は新しい判別結果が仮の配列より優先されます。L0が土台で、MacではL1を有効にします。USBで充電しながらBT側を設定するときは、先に出力先をBTにします。</p></details></article>
 <p>BT層の左下3キーは、左端が「前へ」、中央は単独で無効、右端が「次へ」。0〜4を循環し、BT層に残ります。切替後はEscかEnterで戻ります。3キー同時押しは現在の登録を削除するので、移動は1キーずつ押してください。</p>
 <p>A・S・D・F・G は順に 0〜4 の切断。切断後は L2 に残ります。左下3キー同時押しは現在の登録削除、Q＋W＋E＋R は全登録削除です。通常の切替には使いません。</p>
 <p>Studio は右側を USB 接続 → L2 で左親指 Shift 位置を押して解除 → Chrome／Edge から <a href="https://studio.dya.cormoran.works/">DYA Studio</a> に接続。保存済みの設定が図と異なる場合があります。</p></article>
